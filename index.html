@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DELWii — Your Growth Plan</title>
+<meta name="description" content="DELWii, Gonda — your business growth plan: pathway, packages, extra services and terms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F4EFE9; --cream2:#EDE6DD; --paper:#FBF8F4; --ink:#121212; --mute:#6B655F; --line:#DCD3C8;
+  --or:#F2541B; --or2:#FF8A3D; --or3:#FFB27A; --deep:#C2360B;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (min-width:900px){html{scroll-snap-type:y proximity}}
+body{background:var(--cream);color:var(--ink);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3,.disp{font-family:"Inter Tight",sans-serif;letter-spacing:-.035em;line-height:.95}
+.or{color:var(--or)}
+.grad{background:linear-gradient(100deg,var(--deep),var(--or) 45%,var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,56px);transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(244,239,233,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Inter Tight";font-weight:900;font-size:22px;letter-spacing:-.04em}
+.logo .mark{width:30px;height:24px}
+.logo .ii{position:relative;display:inline-block}
+.navlinks{display:flex;gap:30px;font-weight:600;font-size:14px}
+.navlinks a{position:relative;padding:6px 0;color:#2a2724}
+.navlinks a.on::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--or);border-radius:2px}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--ink);border-radius:99px;padding:10px 18px;font-weight:700;font-size:14px;transition:.25s}
+.pill:hover{background:var(--ink);color:var(--cream)}
+.btn{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(100deg,var(--deep),var(--or) 55%,var(--or2));color:#fff;border-radius:99px;padding:14px 24px;font-weight:700;font-size:15px;box-shadow:0 10px 30px -10px rgba(242,84,27,.7);transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.arrow{width:16px;height:16px}
+@media (max-width:860px){.navlinks{display:none}.nav .pill{padding:8px 14px;font-size:13px}}
+
+/* ---------- page rail ---------- */
+.rail{position:fixed;right:clamp(12px,2.4vw,34px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:"Inter Tight";font-weight:700;font-size:13px}
+.rail .cur{font-size:15px}
+.rail .bar{width:2px;height:26px;background:var(--or);border-radius:2px}
+.rail .tot{color:var(--mute)}
+.rail button{width:26px;height:22px;display:grid;place-items:center;color:var(--mute)}
+.rail button:hover{color:var(--or)}
+@media (max-width:860px){.rail{display:none}.pnum{display:none}}
+
+/* ---------- pages ---------- */
+.page{position:relative;z-index:1;min-height:100vh;min-height:100svh;padding:110px clamp(18px,6vw,96px) 70px;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
+.kick{display:flex;align-items:center;gap:14px;font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#3a3530;margin-bottom:22px}
+.kick::before{content:"";width:34px;height:2px;background:var(--or);border-radius:2px}
+.pnum{position:absolute;top:96px;right:clamp(18px,6vw,96px);font-family:"Inter Tight";font-weight:800;font-size:13px;color:var(--mute);letter-spacing:.1em}
+.lead{font-size:clamp(15px,1.25vw,18px);color:#4a4540;line-height:1.6;max-width:560px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+/* ribbons */
+.ribbon{position:absolute;pointer-events:none;z-index:-1;filter:saturate(1.1)}
+
+/* ---------- 1 hero ---------- */
+#p1{overflow:hidden}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.wordmark{font-family:"Inter Tight";font-weight:900;font-size:clamp(84px,14vw,210px);letter-spacing:-.06em;line-height:.82;display:flex;align-items:flex-end}
+.wordmark .w2{background:linear-gradient(100deg,var(--deep),var(--or) 45%,var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.wordmark .dot{display:inline-block;width:.16em;height:.16em;background:var(--ink);border-radius:50%;margin-left:.04em;margin-bottom:.07em}
+.welcome{margin-top:30px;font-family:"Inter Tight";font-weight:800;font-size:clamp(26px,3vw,44px);letter-spacing:-.03em;line-height:1.05}
+.welcome small{display:block;font-family:Manrope;font-weight:500;font-size:clamp(15px,1.3vw,19px);letter-spacing:0;color:#4a4540;margin-top:14px;line-height:1.5}
+.hero-cta{margin-top:34px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.scrollhint{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:14px}
+.scrollhint .c{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.chartcard{position:relative;background:linear-gradient(160deg,#fff 0%,var(--paper) 60%,#F7E7DB 100%);border-radius:28px;padding:28px 28px 20px;box-shadow:0 40px 80px -40px rgba(120,60,20,.45),0 0 0 1px rgba(0,0,0,.04)}
+.chartcard .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.chartcard .lbl{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.chartcard .big{white-space:nowrap;font-family:"Inter Tight";font-weight:900;font-size:44px;letter-spacing:-.04em}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:99px;padding:7px 13px;font-size:12px;font-weight:700}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(242,84,27,.25)}
+#growth{width:100%;height:auto;display:block}
+#growth .gline{stroke-dasharray:1200;stroke-dashoffset:1200}
+#growth.go .gline{animation:draw 2.4s .3s cubic-bezier(.6,.05,.2,1) forwards}
+#growth .garea{opacity:0}
+#growth.go .garea{animation:fade 1.4s 1.4s forwards}
+#growth .gbar{transform-origin:bottom;transform-box:fill-box;transform:scaleY(0)}
+#growth.go .gbar{animation:grow .9s cubic-bezier(.2,.8,.2,1) forwards}
+#growth .gdot{opacity:0}
+#growth.go .gdot{animation:pop .5s 2.5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@keyframes grow{to{transform:scaleY(1)}}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
+.stages{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--mute);margin-top:6px;letter-spacing:.06em}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.chartcard{margin-top:10px}}
+
+/* ---------- 2 pathway ---------- */
+.tabs{display:inline-flex;flex-wrap:wrap;gap:6px;background:#fff;border-radius:99px;padding:6px;box-shadow:0 0 0 1px var(--line),0 16px 30px -20px rgba(0,0,0,.25)}
+.tab{padding:12px 20px;border-radius:99px;font-weight:700;font-size:14px;color:#3a3530;transition:.3s;white-space:nowrap}
+.tab:hover{color:var(--or)}
+.tab.on{background:linear-gradient(100deg,var(--deep),var(--or) 55%,var(--or2));color:#fff;box-shadow:0 8px 20px -8px rgba(242,84,27,.7)}
+.tabwrap{display:flex;justify-content:center;margin-bottom:46px}
+.p2head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:46px}
+.h2{font-size:clamp(40px,5.4vw,80px);font-weight:800}
+.path{position:relative}
+.path svg.track{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;overflow:visible}
+.steps{position:relative;z-index:1;display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+.step{position:relative;background:#fff;border-radius:20px;padding:20px 16px 18px;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 20px 40px -30px rgba(120,60,20,.5);opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.step.in{opacity:1;transform:none}
+.step:nth-child(even){margin-top:58px}
+.step .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:"Inter Tight";font-weight:800;font-size:14px;border:1.5px solid var(--ink);margin-bottom:16px;background:#fff}
+.step.hot .n{background:var(--ink);color:#fff;border-color:var(--ink)}
+.step h3{font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:8px}
+.step p{font-size:12.5px;color:var(--mute);line-height:1.5}
+.step .ico{position:absolute;top:18px;right:16px;width:26px;height:26px;color:var(--or)}
+.pathnote{margin-top:40px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-weight:600;color:#3a3530}
+.loop{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;font-size:13px;font-weight:700}
+@media (max-width:1100px){.steps{grid-template-columns:repeat(4,1fr)}.step:nth-child(even){margin-top:0}.path svg.track{display:none}}
+@media (max-width:700px){.p2head{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.tab{padding:10px 14px;font-size:12.5px}}
+
+/* ---------- 3 extra services ---------- */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.card{position:relative;border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 30px 60px -40px rgba(120,60,20,.55)}
+.svc .card{padding:30px 28px 28px;min-height:360px;display:flex;flex-direction:column}
+.svc .art{position:absolute;inset:auto -20px -30px -20px;height:200px;pointer-events:none;z-index:0;opacity:.6}
+.svc .card>*:not(.art){position:relative;z-index:1}
+.svc .play{width:30px;height:30px;border-radius:50%;background:var(--ink);display:grid;place-items:center;margin-bottom:20px}
+.svc h3{font-size:30px;font-weight:800}
+.svc p{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.55;max-width:300px}
+.price{font-family:"Inter Tight";font-weight:900;letter-spacing:-.04em;font-size:clamp(30px,2.9vw,40px);margin-top:auto;padding-top:22px;white-space:nowrap}
+.price small{font-family:Manrope;font-weight:600;font-size:13px;letter-spacing:0;color:var(--mute);margin-left:4px}
+.svc .card.dark{background:var(--ink);color:#fff}
+.svc .card.dark p,.svc .card.dark .price small{color:#b9b2aa}
+.svc .card.dark .play{background:var(--or)}
+@media (max-width:900px){.svc{grid-template-columns:1fr}.svc .card{min-height:300px}}
+
+/* ---------- 4 pricing ---------- */
+.p4top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.plan{padding:34px 32px;display:flex;flex-direction:column}
+.plan .tag{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+.plan h3{font-size:34px;font-weight:800;margin-top:8px}
+.plan .amt{font-family:"Inter Tight";font-weight:900;font-size:clamp(52px,6vw,76px);letter-spacing:-.05em;margin:16px 0 4px;line-height:1}
+.plan .amt small{font-size:16px;font-family:Manrope;font-weight:600;letter-spacing:0;color:var(--mute)}
+.plan ul{list-style:none;margin-top:22px;display:grid;gap:11px}
+.plan li{display:flex;gap:12px;font-size:14.5px;font-weight:500;line-height:1.4}
+.plan li svg{flex:none;margin-top:2px}
+.plan li b{font-weight:800}
+.plan.best{background:var(--ink);color:#fff}
+.plan.best .tag,.plan.best .amt small{color:#b9b2aa}
+.badge{position:absolute;top:26px;right:26px;background:linear-gradient(100deg,var(--deep),var(--or) 55%,var(--or2));color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;padding:7px 12px;border-radius:99px}
+.plan .btn,.plan .pill{margin-top:28px;align-self:flex-start}
+.plan.best .pill{border-color:#fff;color:#fff}
+.soon{position:relative;padding:34px 32px;min-height:340px;display:flex;flex-direction:column;cursor:pointer;transition:.35s}
+.soon:hover{transform:translateY(-4px)}
+.soon .amt{font-family:"Inter Tight";font-weight:900;font-size:clamp(40px,4.6vw,60px);letter-spacing:-.04em;margin-top:18px;line-height:1}
+.soon .blur{filter:blur(7px);user-select:none}
+.soon .hint{margin-top:auto;font-weight:700;font-size:13px;color:var(--or);display:flex;gap:8px;align-items:center}
+.soon .reveal-msg{position:absolute;inset:0;border-radius:var(--r);background:linear-gradient(140deg,var(--deep),var(--or) 50%,var(--or2));color:#fff;display:flex;flex-direction:column;justify-content:center;padding:34px;opacity:0;transform:scale(.96);transition:.45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.soon.open .reveal-msg{opacity:1;transform:none}
+.reveal-msg .disp{font-size:clamp(30px,3.2vw,44px);font-weight:900}
+.reveal-msg p{margin-top:14px;font-weight:500;opacity:.92;line-height:1.5}
+.infl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.chan{padding:26px;display:flex;flex-direction:column;gap:18px}
+.chan .head{display:flex;align-items:center;gap:14px;padding-right:30px;min-width:0}
+.chan .head>div:last-child{min-width:0}
+.ava{width:62px;height:62px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5,#FEDA75);flex:none}
+.ava span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--ink);color:#fff;border:3px solid #fff;font-family:"Inter Tight";font-weight:900;font-size:18px;letter-spacing:-.04em}
+.chan .handle{font-weight:800;font-size:15px;overflow-wrap:anywhere;line-height:1.25}
+.chan .sub{font-size:12.5px;color:var(--mute);margin-top:2px}
+.chan .amt{white-space:nowrap;font-family:"Inter Tight";font-weight:900;font-size:clamp(38px,3.6vw,52px);letter-spacing:-.05em;line-height:1}
+.chan .amt small{font-family:Manrope;font-size:14px;font-weight:600;letter-spacing:0;color:var(--mute)}
+.chan .rank{position:absolute;top:16px;right:18px;font-family:"Inter Tight";font-weight:800;font-size:13px;color:var(--mute)}
+.chan.top{background:var(--ink);color:#fff}
+.chan.top .sub,.chan.top .amt small,.chan.top .rank{color:#b9b2aa}
+.chan .igbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;padding:12px;font-weight:700;font-size:14px;background:var(--cream);color:var(--ink);transition:.25s}
+.chan.top .igbtn{background:#fff}
+.chan .igbtn:hover{background:var(--or);color:#fff}
+.chan ul{list-style:none;display:grid;gap:8px;font-size:13.5px}
+.chan li{display:flex;gap:10px}
+.note{margin-top:22px;font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:flex-start;max-width:900px;line-height:1.55}
+.view{display:none}.view.on{display:block;animation:vin .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes vin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.plans,.infl{grid-template-columns:1fr}}
+
+/* ---------- 5 trust ---------- */
+.trust{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin-top:34px}
+.stat{padding:0 28px;border-left:1.5px solid var(--line)}
+.stat:first-child{padding-left:0;border-left:0}
+.stat b{display:block;white-space:nowrap;font-family:"Inter Tight";font-weight:900;font-size:clamp(28px,2.8vw,40px);letter-spacing:-.04em}
+.stat span{font-size:13px;color:var(--mute);font-weight:600}
+.reasons{display:grid;gap:12px}
+.reason{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+.reason .rn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:"Inter Tight";font-weight:800;font-size:13px}
+.reason h4{font-family:"Inter Tight";font-weight:800;font-size:18px;letter-spacing:-.02em}
+.reason p{font-size:13.5px;color:var(--mute);margin-top:4px;line-height:1.5}
+.clients{margin-top:34px}
+.clients .lbl{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--mute);text-transform:uppercase;margin-bottom:12px}
+.clients .row{display:flex;flex-wrap:wrap;gap:8px}
+.clients .row span{border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:700;background:var(--paper)}
+@media (max-width:900px){.trust{grid-template-columns:1fr}.stat{padding:0 16px}.stat b{font-size:30px}}
+
+/* ---------- 6 terms ---------- */
+.terms{display:grid;grid-template-columns:.8fr 1.4fr;gap:56px;align-items:start}
+.acc{display:grid;gap:10px}
+.acc details{background:#fff;border-radius:18px;box-shadow:0 0 0 1px rgba(0,0,0,.05);overflow:hidden}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;font-family:"Inter Tight";font-weight:800;font-size:17px;letter-spacing:-.01em}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .pl{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:.3s;flex:none}
+.acc details[open] summary .pl{transform:rotate(45deg);background:var(--or);border-color:var(--or);color:#fff}
+.acc .body{padding:0 24px 22px;display:grid;gap:14px}
+.acc .item{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:14px;line-height:1.55;color:#3a3530}
+.acc .item b{color:var(--ink)}
+.acc .item i{width:7px;height:7px;border-radius:50%;background:var(--or);margin-top:8px}
+@media (max-width:900px){.terms{grid-template-columns:1fr}}
+
+/* ---------- 7 contact ---------- */
+#p7{justify-content:flex-end;padding-bottom:34px}
+.cta{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:28px;padding:clamp(34px,5vw,64px);display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.cta h2{font-size:clamp(40px,5.4vw,78px);font-weight:800}
+.cta p{color:#bcb5ad;margin-top:16px;line-height:1.6;max-width:480px}
+.cta .phone{font-family:"Inter Tight";font-weight:900;font-size:clamp(36px,4.4vw,60px);letter-spacing:-.04em;display:block;margin-bottom:18px}
+.cta .acts{display:flex;gap:12px;flex-wrap:wrap}
+.cta .pill{border-color:#fff;color:#fff}
+.cta .pill:hover{background:#fff;color:var(--ink)}
+.founders{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;margin-top:46px;padding-top:30px;border-top:1.5px solid var(--line)}
+.founders .names{font-family:"Inter Tight";font-weight:900;font-size:clamp(30px,4vw,56px);letter-spacing:-.045em;line-height:1}
+.founders .role{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-top:10px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:28px;font-size:12.5px;color:var(--mute);font-weight:600}
+.social{display:flex;gap:10px}
+.social a{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:.25s}
+.social a:hover{background:var(--or);border-color:var(--or);color:#fff}
+@media (max-width:900px){.cta{grid-template-columns:1fr}.founders{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.reveal,.step{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <a href="#p1" class="logo" aria-label="DELWii home">
+    <svg class="mark" viewBox="0 0 30 24" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#C2360B"/><stop offset=".6" stop-color="#F2541B"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><path d="M2 22 L12 2 H19 L9 22 Z" fill="url(#lg)"/><path d="M13 22 L23 2 H29 L19 22 Z" fill="#121212"/></svg>
+    DELWii
+  </a>
+  <nav class="navlinks" id="navlinks">
+    <a href="#p2" data-p="p2">Growth Path</a>
+    <a href="#p3" data-p="p3">Services</a>
+    <a href="#p4" data-p="p4">Packages</a>
+    <a href="#p5" data-p="p5">Why DELWii</a>
+    <a href="#p6" data-p="p6">Terms</a>
+  </nav>
+  <a class="pill" href="#p7">Contact us <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+</header>
+
+<div class="rail" aria-hidden="true">
+  <span class="cur" id="railCur">01</span><span class="bar"></span><span>/</span><span class="tot">07</span>
+  <button id="railUp" aria-label="Previous page"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8l4-4 4 4"/></svg></button>
+  <button id="railDown" aria-label="Next page"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg></button>
+</div>
+
+<main>
+<!-- ===================== 1 · WELCOME ===================== -->
+<section class="page" id="p1">
+  <svg class="ribbon" style="right:-12%;top:-8%;width:78%;height:120%" viewBox="0 0 800 900" aria-hidden="true">
+    <defs>
+      <linearGradient id="rb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB27A" stop-opacity="0"/><stop offset=".35" stop-color="#FF8A3D" stop-opacity=".55"/><stop offset=".7" stop-color="#F2541B" stop-opacity=".7"/><stop offset="1" stop-color="#C2360B" stop-opacity="0"/></linearGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+    </defs>
+    <g filter="url(#soft)" fill="none" stroke="url(#rb1)">
+      <path d="M40 820 C 260 640, 200 360, 470 300 S 760 120, 820 40" stroke-width="70" opacity=".35"/>
+      <path d="M90 860 C 300 660, 260 420, 500 360 S 780 200, 840 90" stroke-width="26" opacity=".6"/>
+      <path d="M10 760 C 230 600, 160 330, 430 250 S 730 80, 800 0" stroke-width="10" opacity=".8"/>
+      <path d="M140 880 C 340 700, 330 470, 540 420 S 800 260, 860 160" stroke-width="4"/>
+    </g>
+  </svg>
+  <div class="hero">
+    <div>
+      <div class="kick reveal">Digital Growth Agency · Gonda</div>
+      <h1 class="wordmark reveal d1" aria-label="DELWii"><span>DELW</span><span class="w2">ii</span><span class="dot"></span></h1>
+      <p class="welcome reveal d2">Welcome, business owners.<br><span class="grad">Your growth plan is ready below.</span>
+        <small>Research se result tak — ek saaf, step-by-step plan jo aapke business ko Gonda ka jaana-maana brand banata hai.</small></p>
+      <div class="hero-cta reveal d3">
+        <a class="btn" href="#p2">See my growth plan <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
+        <a class="scrollhint" href="#p4"><span class="c"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v12M3 9l5 5 5-5"/></svg></span>Jump to packages</a>
+      </div>
+    </div>
+    <div class="chartcard reveal d2">
+      <div class="top">
+        <div><div class="lbl">Your growth plan</div><div class="big"><span id="growNum">0</span> steps<span class="or">↑</span></div></div>
+        <span class="chip"><i></i>Plan ready</span>
+      </div>
+      <svg id="growth" viewBox="0 0 520 300" aria-label="Growth chart rising month by month">
+        <defs>
+          <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2541B" stop-opacity=".35"/><stop offset="1" stop-color="#F2541B" stop-opacity="0"/></linearGradient>
+          <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#C2360B"/><stop offset=".6" stop-color="#F2541B"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>
+          <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121212"/><stop offset="1" stop-color="#3a3530"/></linearGradient>
+        </defs>
+        <g stroke="#E3D9CE" stroke-width="1"><line x1="0" y1="60" x2="520" y2="60"/><line x1="0" y1="130" x2="520" y2="130"/><line x1="0" y1="200" x2="520" y2="200"/><line x1="0" y1="270" x2="520" y2="270"/></g>
+        <g>
+          <rect class="gbar" x="22"  y="236" width="38" height="34"  rx="8" fill="url(#gb)" style="animation-delay:.2s"/>
+          <rect class="gbar" x="96"  y="214" width="38" height="56"  rx="8" fill="url(#gb)" style="animation-delay:.35s"/>
+          <rect class="gbar" x="170" y="190" width="38" height="80"  rx="8" fill="url(#gb)" style="animation-delay:.5s"/>
+          <rect class="gbar" x="244" y="160" width="38" height="110" rx="8" fill="url(#gb)" style="animation-delay:.65s"/>
+          <rect class="gbar" x="318" y="120" width="38" height="150" rx="8" fill="url(#gb)" style="animation-delay:.8s"/>
+          <rect class="gbar" x="392" y="78"  width="38" height="192" rx="8" style="animation-delay:.95s;fill:#F2541B"/>
+          <rect class="gbar" x="466" y="34"  width="38" height="236" rx="8" style="animation-delay:1.1s;fill:#FF8A3D"/>
+        </g>
+        <path class="garea" d="M41 226 C 90 220, 110 206, 153 198 S 220 176, 263 150 S 330 116, 337 108 S 400 70, 411 64 S 470 24, 485 20 L485 270 L41 270 Z" fill="url(#ga)"/>
+        <path class="gline" d="M41 226 C 90 220, 110 206, 153 198 S 220 176, 263 150 S 330 116, 337 108 S 400 70, 411 64 S 470 24, 485 20" fill="none" stroke="url(#gl)" stroke-width="5" stroke-linecap="round"/>
+        <g class="gdot" style="transform-origin:485px 20px"><circle cx="485" cy="20" r="14" fill="#F2541B" opacity=".2"/><circle cx="485" cy="20" r="7" fill="#F2541B" stroke="#fff" stroke-width="3"/></g>
+      </svg>
+      <div class="stages"><span>RESEARCH</span><span>CONTENT</span><span>REACH</span><span>TRUST</span><span>GROWTH</span></div>
+    </div>
+  </div>
+  <span class="pnum">01 — WELCOME</span>
+</section>
+
+<!-- ===================== 2 · GROWTH PATHWAY ===================== -->
+<section class="page" id="p2">
+  <div class="tabwrap reveal">
+    <div class="tabs" role="tablist" aria-label="Marketing type">
+      <button class="tab on" role="tab" data-mode="digital" aria-selected="true">Digital Marketing</button>
+      <button class="tab" role="tab" data-mode="performance" aria-selected="false">Performance Marketing</button>
+      <button class="tab" role="tab" data-mode="influencer" aria-selected="false">Influencer Marketing</button>
+    </div>
+  </div>
+  <div class="p2head">
+    <div>
+      <div class="kick reveal">Your growth pathway</div>
+      <h2 class="h2 reveal d1" id="pathTitle">Idea se <span class="grad">growth</span> tak.</h2>
+    </div>
+    <p class="lead reveal d2" id="pathLead">Har reel ke peeche ek process hota hai. Yeh hai woh raasta jisse aapka page sirf chalta nahi — badhta hai.</p>
+  </div>
+  <div class="path">
+    <svg class="track" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+      <path id="trackPath" d="M40 60 C 110 60, 110 140, 180 140 S 250 60, 320 60 S 390 140, 460 140 S 530 60, 600 60 S 670 140, 740 140 S 810 60, 880 60 S 950 100, 990 100" fill="none" stroke="#F2541B" stroke-width="2" stroke-dasharray="6 8" vector-effect="non-scaling-stroke" opacity=".7"/>
+    </svg>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div class="pathnote reveal"><span class="loop"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 5a6 6 0 1 0 1 5M13 1v4h-4"/></svg> Repeat every month</span><span id="pathFoot">Analysis se jo seekha, wahi agle mahine ki research ban jaata hai.</span></div>
+  <span class="pnum">02 — PATHWAY</span>
+</section>
+
+<!-- ===================== 3 · EXTRA SERVICES ===================== -->
+<section class="page" id="p3">
+  <div class="p2head" style="margin-bottom:0">
+    <div>
+      <div class="kick reveal">Extra services</div>
+      <h2 class="h2 reveal d1">Aur bhi <span class="grad">kuch chahiye?</span></h2>
+    </div>
+    <p class="lead reveal d2">Package ke alawa bhi — sirf editing, apni website, ya ads. Jo zaroorat ho, wahi lijiye.</p>
+  </div>
+  <div class="svc">
+    <article class="card reveal d1">
+      <div class="play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></div>
+      <h3>Video<br>Editing</h3>
+      <p>Aap shoot kijiye, hum edit karenge — captions, music, SFX, motion graphics, B-roll.</p>
+      <div class="price">₹700–1,000<small>/ reel</small></div>
+      <svg class="art" viewBox="0 0 400 200" aria-hidden="true"><defs><linearGradient id="s1" x1="0" x2="1"><stop offset="0" stop-color="#FF8A3D" stop-opacity="0"/><stop offset=".5" stop-color="#F2541B" stop-opacity=".55"/><stop offset="1" stop-color="#FFB27A" stop-opacity=".1"/></linearGradient></defs><g fill="none" stroke="url(#s1)"><path d="M0 170 C 90 80, 180 210, 260 120 S 380 60, 420 90" stroke-width="40" opacity=".4"/><path d="M0 180 C 100 100, 190 220, 270 130 S 380 80, 420 110" stroke-width="8"/><path d="M0 160 C 80 70, 170 200, 250 110 S 370 40, 420 70" stroke-width="3"/></g></svg>
+    </article>
+    <article class="card dark reveal d2">
+      <div class="play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></div>
+      <h3>Website<br>Build</h3>
+      <p>Fast, clean website jo aapke business ko online ek bharosemand ghar deti hai.</p>
+      <div class="price"><small style="margin:0 6px 0 0">starting</small>₹3,999<small>/-</small></div>
+      <svg class="art" style="inset:auto -50px 64px auto;width:220px;height:130px;opacity:.45" viewBox="140 30 240 160" aria-hidden="true"><g transform="translate(150 40)"><rect x="0" y="0" width="220" height="140" rx="12" fill="#1f1d1b" stroke="#3a3530"/><rect x="0" y="0" width="220" height="22" rx="12" fill="#2a2724"/><circle cx="14" cy="11" r="3.5" fill="#F2541B"/><circle cx="26" cy="11" r="3.5" fill="#FF8A3D"/><circle cx="38" cy="11" r="3.5" fill="#FFB27A"/><rect x="16" y="38" width="110" height="14" rx="4" fill="#F2541B"/><rect x="16" y="60" width="160" height="7" rx="3" fill="#3a3530"/><rect x="16" y="73" width="130" height="7" rx="3" fill="#3a3530"/><rect x="16" y="96" width="60" height="22" rx="11" fill="#F2541B"/></g></svg>
+    </article>
+    <article class="card reveal d3">
+      <div class="play"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg></div>
+      <h3>Meta Ads<br>Campaigns</h3>
+      <p>Facebook &amp; Instagram ads — sahi audience, sahi area, aapke budget ke hisaab se.</p>
+      <div class="price" style="font-size:30px">Budget ke<br>according</div>
+      <svg class="art" viewBox="0 0 400 200" aria-hidden="true"><g transform="translate(200 30)"><circle cx="90" cy="90" r="80" fill="none" stroke="#F2541B" stroke-opacity=".18" stroke-width="2"/><circle cx="90" cy="90" r="56" fill="none" stroke="#F2541B" stroke-opacity=".35" stroke-width="2"/><circle cx="90" cy="90" r="32" fill="none" stroke="#F2541B" stroke-opacity=".6" stroke-width="2"/><circle cx="90" cy="90" r="10" fill="#F2541B"/></g></svg>
+    </article>
+  </div>
+  <span class="pnum">03 — EXTRA SERVICES</span>
+</section>
+
+<!-- ===================== 4 · PACKAGES ===================== -->
+<section class="page" id="p4">
+  <div class="p4top">
+    <div>
+      <div class="kick reveal">Packages · <span id="modeName">Digital Marketing</span></div>
+      <h2 class="h2 reveal d1" id="pkgTitle">Aapka <span class="grad">plan.</span></h2>
+    </div>
+    <div class="tabs reveal d2" role="tablist" aria-label="Marketing type">
+      <button class="tab on" data-mode="digital">Digital</button>
+      <button class="tab" data-mode="performance">Performance</button>
+      <button class="tab" data-mode="influencer">Influencer</button>
+    </div>
+  </div>
+
+  <!-- digital -->
+  <div class="view on" data-view="digital">
+    <div class="plans">
+      <article class="card plan">
+        <span class="tag">Package 01 · Growth Start</span>
+        <h3>8 Reels / month</h3>
+        <div class="amt">₹10,000<small> / month</small></div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F2541B"/><path d="M5 9.5l2.6 2.4L13 6.5" fill="none" stroke="#fff" stroke-width="2"/></svg><span><b>8 premium reels</b> — script, shoot &amp; edit</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F2541B"/><path d="M5 9.5l2.6 2.4L13 6.5" fill="none" stroke="#fff" stroke-width="2"/></svg>Business &amp; competitor research</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F2541B"/><path d="M5 9.5l2.6 2.4L13 6.5" fill="none" stroke="#fff" stroke-width="2"/></svg>Monthly content calendar</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F2541B"/><path d="M5 9.5l2.6 2.4L13 6.5" fill="none" stroke="#fff" stroke-width="2"/></svg>Instagram page management — captions, hashtags, posting</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F2541B"/><path d="M5 9.5l2.6 2.4L13 6.5" fill="none" stroke="#fff" stroke-width="2"/></svg>Up to 2 shoot visits / month</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F2541B"/><path d="M5 9.5l2.6 2.4L13 6.5" fill="none" stroke="#fff" stroke-width="2"/></svg>Monthly performance analysis report</li>
+        </ul>
+        <a class="pill" href="#p7">Choose this plan <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+      </article>
+      <article class="card plan best">
+        <span class="badge">BEST VALUE</span>
+        <span class="tag">Package 02 · Growth Pro</span>
+        <h3>12 Reels / month</h3>
+        <div class="amt">₹20,000<small> / month</small></div>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F2541B"/><path d="M5 9.5l2.6 2.4L13 6.5" fill="none" stroke="#fff" stroke-width="2"/></svg><span><b>12 premium reels</b> — script, shoot &amp; edit</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#FF8A3D"/><path d="M5 9.5l2.6 2.4L13 6.5" fill="none" stroke="#fff" stroke-width="2"/></svg><span><b>+ 2 influencer marketing reels</b> included</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F2541B"/><path d="M5 9.5l2.6 2.4L13 6.5" fill="none" stroke="#fff" stroke-width="2"/></svg>Everything in Package 01</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F2541B"/><path d="M5 9.5l2.6 2.4L13 6.5" fill="none" stroke="#fff" stroke-width="2"/></svg>Advanced strategy &amp; trend-based hooks</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F2541B"/><path d="M5 9.5l2.6 2.4L13 6.5" fill="none" stroke="#fff" stroke-width="2"/></svg>Festival &amp; offer special posts</li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#F2541B"/><path d="M5 9.5l2.6 2.4L13 6.5" fill="none" stroke="#fff" stroke-width="2"/></svg>Priority editing &amp; monthly strategy call</li>
+        </ul>
+        <a class="btn" href="#p7">Choose this plan <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+      </article>
+    </div>
+    <p class="note"><svg width="16" height="16" viewBox="0 0 16 16" style="flex:none;margin-top:2px"><circle cx="8" cy="8" r="7.5" fill="none" stroke="#F2541B"/><path d="M8 7v4M8 4.5v.5" stroke="#F2541B" stroke-width="1.6"/></svg>Meta ads ka spend package fee me shaamil nahi hai. Influencer reels ke alawa extra creator fees aapki approval ke baad alag se lagegi.</p>
+  </div>
+
+  <!-- performance -->
+  <div class="view" data-view="performance">
+    <div class="plans">
+      <article class="card soon" tabindex="0" role="button" aria-label="Performance Package 01, coming soon. Tap to see details">
+        <span class="tag" style="font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--mute)">PACKAGE 01 · STARTER GROWTH</span>
+        <h3 style="font-size:34px;font-weight:800;margin-top:8px">Coming Soon</h3>
+        <div class="amt blur">₹40,000</div>
+        <p class="lead" style="margin-top:14px">Reels + Meta &amp; Google ads management + optimisation &amp; reporting.</p>
+        <span class="hint">Tap to see more <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+        <div class="reveal-msg"><div class="disp">Confirmed results.</div><p>…when you choose DELWii for performance marketing. Launching soon — abhi se apni jagah book kijiye.</p></div>
+      </article>
+      <article class="card soon plan best" tabindex="0" role="button" aria-label="Performance Package 02, coming soon. Tap to see details">
+        <span class="tag">PACKAGE 02 · BUSINESS GROWTH</span>
+        <h3>Coming Soon</h3>
+        <div class="amt blur" style="font-size:clamp(40px,4.6vw,60px)">₹60,000</div>
+        <p class="lead" style="margin-top:14px;color:#b9b2aa">More reels, advanced strategy, full-funnel ads and a monthly growth review.</p>
+        <span class="hint">Tap to see more <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>
+        <div class="reveal-msg"><div class="disp">Confirmed results.</div><p>…when you choose DELWii for performance marketing. Launching soon — abhi se apni jagah book kijiye.</p></div>
+      </article>
+    </div>
+  </div>
+
+  <!-- influencer -->
+  <div class="view" data-view="influencer">
+    <div class="infl">
+      <article class="card chan top">
+        <span class="rank">#01</span>
+        <div class="head"><div class="ava"><span>G43</span></div><div><div class="handle">@official_gonda_43_</div><div class="sub">Official Gonda 43 · Instagram</div></div></div>
+        <div class="amt">₹6,000<small> / video</small></div>
+        <ul><li><span class="or">●</span>Collab reel on their page</li><li><span class="or">●</span>Gonda's local audience</li></ul>
+        <a class="igbtn" href="https://www.instagram.com/official_gonda_43_/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>View channel</a>
+      </article>
+      <article class="card chan">
+        <span class="rank">#02</span>
+        <div class="head"><div class="ava"><span>GS</span></div><div><div class="handle">@gonda_streets</div><div class="sub">Gonda Streets · Instagram</div></div></div>
+        <div class="amt">₹3,000<small> / video</small></div>
+        <ul><li><span class="or">●</span>Collab reel on their page</li><li><span class="or">●</span>Street, food &amp; local stories</li></ul>
+        <a class="igbtn" href="https://www.instagram.com/gonda_streets/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>View channel</a>
+      </article>
+      <article class="card chan">
+        <span class="rank">#03</span>
+        <div class="head"><div class="ava"><span>I♥G</span></div><div><div class="handle">@i_love.gonda</div><div class="sub">I Love Gonda · Instagram</div></div></div>
+        <div class="amt">₹2,000<small> / video</small></div>
+        <ul><li><span class="or">●</span>Collab reel on their page</li><li><span class="or">●</span>Budget-friendly local reach</li></ul>
+        <a class="igbtn" href="https://www.instagram.com/i_love.gonda/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>View channel</a>
+      </article>
+    </div>
+    <p class="note"><svg width="16" height="16" viewBox="0 0 16 16" style="flex:none;margin-top:2px"><circle cx="8" cy="8" r="7.5" fill="none" stroke="#F2541B"/><path d="M8 7v4M8 4.5v.5" stroke="#F2541B" stroke-width="1.6"/></svg>Price per video. DELWii script, shoot aur coordination sambhalta hai — reel creator ke page par post hoti hai.</p>
+  </div>
+  <span class="pnum">04 — PACKAGES</span>
+</section>
+
+<!-- ===================== 5 · WHY DELWII ===================== -->
+<section class="page" id="p5">
+  <svg class="ribbon" style="left:-14%;bottom:-10%;width:60%;height:80%" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="url(#rb1)"><path d="M0 560 C 160 460, 120 260, 320 220 S 560 120, 620 40" stroke-width="60" opacity=".25"/><path d="M20 600 C 190 480, 170 300, 350 260 S 580 160, 640 90" stroke-width="8" opacity=".6"/><path d="M0 520 C 140 420, 100 230, 300 190 S 540 80, 600 0" stroke-width="3"/></g></svg>
+  <div class="trust">
+    <div>
+      <div class="kick reveal">Why DELWii</div>
+      <h2 class="h2 reveal d1">Aapka profit.<br><span class="grad">Hamara kaam.</span></h2>
+      <p class="lead reveal d2" style="margin-top:22px">Hum sirf reels nahi banate — hum woh content banate hain jo log dekhte hain, share karte hain, aur dukaan tak aate hain. Har rupaye ka hisaab, har mahine ki report.</p>
+      <div class="stats reveal d3">
+        <div class="stat"><b>51%↓</b><span>Skip-rate target</span></div>
+        <div class="stat"><b>50%+</b><span>Avg watch-time target</span></div>
+        <div class="stat"><b>15 hrs</b><span>Edit delivery</span></div>
+      </div>
+      <div class="clients reveal d4">
+        <div class="lbl">Gonda brands we've worked with</div>
+        <div class="row"><span>New Pathak Enterprises</span><span>Studio 19</span><span>Somany Studio</span><span>Cup Sup Café</span><span>American Waffle</span><span>Kapda Factory</span></div>
+      </div>
+    </div>
+    <div class="reasons">
+      <div class="reason reveal d1"><span class="rn">01</span><div><h4>Gonda ki team, Gonda ki samajh</h4><p>Hum yahin ke hain — local audience, trends aur bhasha hum se behtar koi nahi samajhta.</p></div></div>
+      <div class="reason reveal d2"><span class="rn">02</span><div><h4>Research pehle, camera baad me</h4><p>Har script aapke competitors aur customers ki research ke baad likhi jaati hai.</p></div></div>
+      <div class="reason reveal d3"><span class="rn">03</span><div><h4>Ek hi team, poora kaam</h4><p>Strategy, script, shoot, edit, posting — aapko alag-alag logon ke peeche nahi bhaagna padega.</p></div></div>
+      <div class="reason reveal d4"><span class="rn">04</span><div><h4>Har mahine saaf report</h4><p>Reach, views, watch-time, enquiries — sab numbers aapke saamne, kuch chhupa nahi.</p></div></div>
+      <div class="reason reveal d5"><span class="rn">05</span><div><h4>Views nahi, customers ka focus</h4><p>Har reel ka ek kaam hai — logon ko aapki dukaan, call ya DM tak laana.</p></div></div>
+    </div>
+  </div>
+  <span class="pnum">05 — WHY DELWII</span>
+</section>
+
+<!-- ===================== 6 · TERMS ===================== -->
+<section class="page" id="p6">
+  <div class="terms">
+    <div>
+      <div class="kick reveal">Terms &amp; conditions</div>
+      <h2 class="h2 reveal d1">Saaf baat,<br><span class="grad">saaf kaam.</span></h2>
+      <p class="lead reveal d2" style="margin-top:22px">Kaam shuru karne se pehle sab kuch clear — taaki dono taraf bharosa bana rahe.</p>
+    </div>
+    <div class="acc" id="acc"></div>
+  </div>
+  <span class="pnum">06 — TERMS</span>
+</section>
+
+<!-- ===================== 7 · CONTACT + FOUNDERS ===================== -->
+<section class="page" id="p7">
+  <div class="cta reveal">
+    <svg class="ribbon" style="right:-10%;top:-30%;width:70%;height:170%;z-index:0" viewBox="0 0 600 400" aria-hidden="true"><g fill="none" stroke="url(#rb1)"><path d="M0 380 C 150 300, 200 120, 380 110 S 560 40, 640 0" stroke-width="50" opacity=".3"/><path d="M20 400 C 170 320, 220 150, 400 140 S 580 70, 660 30" stroke-width="5"/></g></svg>
+    <div style="position:relative">
+      <div class="kick" style="color:#bcb5ad">Let's grow together</div>
+      <h2>Let's make your business <span class="grad">unforgettable.</span></h2>
+      <p>Ek call kijiye — hum aapke business ko samjhenge aur bataayenge kaunsa plan sabse sahi rahega.</p>
+    </div>
+    <div style="position:relative">
+      <a class="phone" href="tel:+919305983085">93059 83085</a>
+      <div class="acts">
+        <a class="btn" href="https://wa.me/919305983085?text=Hi%20DELWii%2C%20mujhe%20growth%20plan%20ke%20baare%20me%20baat%20karni%20hai" target="_blank" rel="noopener">WhatsApp us <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+        <a class="pill" href="tel:+919305983085">Call now</a>
+      </div>
+    </div>
+  </div>
+  <div class="founders reveal">
+    <a href="#p1" class="logo" style="font-size:30px"><svg class="mark" viewBox="0 0 30 24" aria-hidden="true"><path d="M2 22 L12 2 H19 L9 22 Z" fill="url(#lg)"/><path d="M13 22 L23 2 H29 L19 22 Z" fill="#121212"/></svg>DELWii</a>
+    <div style="text-align:center">
+      <div class="names">Dhairya <span class="grad">&amp;</span> Ritesh</div>
+      <div class="role">The founders · Gonda</div>
+    </div>
+    <div class="social">
+      <a href="https://www.instagram.com/delwii.gonda/" target="_blank" rel="noopener" aria-label="DELWii on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a href="https://wa.me/919305983085" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></a>
+      <a href="tel:+919305983085" aria-label="Call"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+    </div>
+  </div>
+  <div class="foot"><span>DELWii · Digital Growth Agency · Gonda, Uttar Pradesh</span><span>© 2026 DELWii</span></div>
+  <span class="pnum">07 — CONTACT</span>
+</section>
+</main>
+
+<script>
+/* ---------- content ---------- */
+const PATHS = {
+  digital:{
+    title:'Idea se <span class="grad">growth</span> tak.',
+    lead:'Har reel ke peeche ek process hota hai. Yeh hai woh raasta jisse aapka page sirf chalta nahi — badhta hai.',
+    foot:'Analysis se jo seekha, wahi agle mahine ki research ban jaata hai.',
+    steps:[
+      ['Research','Business, customers aur competitors ko samajhna.','search'],
+      ['Content Calendar','Poore mahine ka plan — kya, kab, kyun post hoga.','cal'],
+      ['Script','Hook, story aur CTA ke saath likhi hui script.','pen'],
+      ['Shoot','Sahi light, sahi angle — professional shoot.','cam'],
+      ['Edit','Captions, music, SFX aur motion graphics.','cut'],
+      ['Upload','Sahi time, sahi caption, sahi hashtags.','up'],
+      ['Analysis','Har reel ke numbers — kya chala, kya sudhaarna hai.','chart']]},
+  performance:{
+    title:'Ads jo <span class="grad">result</span> laayein.',
+    lead:'Paid campaigns jo sahi logon tak pahunchte hain — aur har rupaye ka hisaab dete hain.',
+    foot:'Har hafte optimisation — jo ad kaam kare, budget wahan.',
+    steps:[
+      ['Research','Market, audience aur aapka best offer.','search'],
+      ['Goal & Budget','Leads, calls ya visits — target aur budget tay.','cal'],
+      ['Ad Script','Scroll rokne wale hooks aur clear offer.','pen'],
+      ['Shoot','Ad ke liye khaas creative shoot.','cam'],
+      ['Edit','Multiple ad versions testing ke liye.','cut'],
+      ['Launch','Meta &amp; Google par targeted campaigns.','up'],
+      ['Analysis','Cost per lead, ROI — har hafte report.','chart']]},
+  influencer:{
+    title:'Gonda ke <span class="grad">creators</span> ke saath.',
+    lead:'Gonda ke sabse bade local pages par aapka business — unke followers ke bharose ke saath.',
+    foot:'Results dekh kar agla creator aur agla collab plan hota hai.',
+    steps:[
+      ['Research','Kaunsa creator aapke customers tak pahunchta hai.','search'],
+      ['Creator Pick','Budget aur audience ke hisaab se page select.','cal'],
+      ['Script','Creator ke style me, aapke offer ke saath.','pen'],
+      ['Shoot','Aapki location par creator ke saath shoot.','cam'],
+      ['Edit','Viral-style edit, aapki approval ke saath.','cut'],
+      ['Collab Upload','Creator ke page par collab post.','up'],
+      ['Analysis','Reach, views aur enquiries ka hisaab.','chart']]}
+};
+const ICONS = {
+  search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+  cam:'<rect x="3" y="7" width="13" height="11" rx="2"/><path d="M16 11l5-3v9l-5-3"/>',
+  cut:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 18M8.5 15.5L20 6"/>',
+  up:'<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
+};
+const MODES = {digital:'Digital Marketing',performance:'Performance Marketing',influencer:'Influencer Marketing'};
+const PKG_TITLES = {digital:'Aapka <span class="grad">plan.</span>',performance:'Performance — <span class="grad">coming soon.</span>',influencer:'Gonda ke <span class="grad">top creators.</span>'};
+
+const TERMS = [
+  ['Payment terms',[
+    ['50% advance','A 50% advance payment is required before the team takes over or begins managing the client’s social media page.'],
+    ['Remaining 50%','The remaining 50% becomes due once 50% of the videos included in the selected package have been uploaded to the page, as per the agreed plan.'],
+    ['Additional services','Meta (Facebook/Instagram) ad spend and campaign charges are not included in the package fee. Influencer promotions, creator fees and related collaboration expenses are charged separately, subject to the client’s approval.']]],
+  ['General terms',[
+    ['Content strategy & scripts','Every reel script and concept is developed after research and according to the agreed strategy. DELWii’s team leads the creative direction. Requested changes must be communicated clearly and on time; changes outside the agreed scope may involve extra charges or revised timelines.'],
+    ['Content scheduling','The content calendar, posting dates and publishing schedule are planned and managed by our team, based on the selected package.'],
+    ['Monthly visits','The package includes a maximum of two on-site visits per month. Any additional visit is chargeable separately.'],
+    ['Shoot date confirmation','Once a shoot date is mutually confirmed, the client must ensure availability and readiness. If the client postpones or cancels a confirmed shoot, one reel/video is deducted from the package. Any exception is at the team’s discretion.'],
+    ['Page & creative management','The page is managed by our team. Content selection, editing style, captions, posting approach and creative decisions are made by the team in line with the agreed strategy.'],
+    ['Communication & scope','The client must provide accurate information, approvals, access and cooperation on time. Delays caused by unclear communication, late responses or out-of-scope requests are not DELWii’s responsibility and may affect timelines or add charges.'],
+    ['Client approvals','The client checks business details, prices, offers, contact information and claims before publishing. Client approval is treated as permission to proceed.']]],
+  ['Performance conditions',[
+    ['No guaranteed numbers','Results depend on the product, pricing, demand, competition, audience response, client follow-up and ad budget. A fixed number of leads, sales, reach or conversions cannot be guaranteed.'],
+    ['Performance targets','Skip rate 51% or below · share rate at least 1% · average watch time at least 50%. These are targets, not guaranteed results.']]],
+  ['For restaurants',[
+    ['Meal for on-camera model','If a model is shown eating or tasting food, the restaurant provides the meal/items for the shoot.'],
+    ['Food bill','Food used for the shoot is a marketing expense borne by the restaurant and is not part of DELWii’s fee.'],
+    ['Refund / return instructions','Any item to be returned, refunded or excluded from the bill must be communicated in writing before the shoot; otherwise DELWii is not responsible for later billing disputes.']]],
+  ['Acceptance',[
+    ['Acceptance','By making the advance payment and confirming the service, the client agrees to the terms above. Any change must be mutually agreed in writing.']]]
+];
+
+/* ---------- render pathway ---------- */
+const stepsEl = document.getElementById('steps');
+function renderPath(mode){
+  const p = PATHS[mode];
+  document.getElementById('pathTitle').innerHTML = p.title;
+  document.getElementById('pathLead').textContent = p.lead;
+  document.getElementById('pathFoot').textContent = p.foot;
+  stepsEl.innerHTML = p.steps.map((s,i)=>`
+    <div class="step${i===p.steps.length-1?' hot':''}">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[s[2]]}</svg>
+      <div class="n">${String(i+1).padStart(2,'0')}</div>
+      <h3>${s[0]}</h3><p>${s[1]}</p>
+    </div>`).join('');
+  const show = ()=>[...stepsEl.children].forEach((el,i)=>setTimeout(()=>el.classList.add('in'),90*i));
+  if (stepsEl.dataset.seen) requestAnimationFrame(show); else stepsEl._show = show;
+}
+
+/* ---------- mode switching (shared by page 2 + page 4) ---------- */
+let mode = 'digital';
+function setMode(m){
+  mode = m;
+  document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.mode===m;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.view===m));
+  document.getElementById('modeName').textContent = MODES[m];
+  document.getElementById('pkgTitle').innerHTML = PKG_TITLES[m];
+  document.querySelectorAll('.soon').forEach(s=>s.classList.remove('open'));
+  renderPath(m);
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.mode)));
+renderPath('digital');
+
+/* performance "coming soon" cards */
+document.querySelectorAll('.soon').forEach(c=>{
+  const tog=()=>c.classList.toggle('open');
+  c.addEventListener('click',tog);
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}});
+});
+
+/* ---------- terms ---------- */
+document.getElementById('acc').innerHTML = TERMS.map((g,i)=>`
+  <details class="reveal d${Math.min(i+1,5)}"${i===0?' open':''}>
+    <summary>${g[0]}<span class="pl"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="2"><path d="M6 1v10M1 6h10"/></svg></span></summary>
+    <div class="body">${g[1].map(it=>`<div class="item"><i></i><div><b>${it[0]}.</b> ${it[1]}</div></div>`).join('')}</div>
+  </details>`).join('');
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  e.target.classList.add('in');
+  if(e.target===stepsEl){stepsEl.dataset.seen=1; stepsEl._show&&stepsEl._show();}
+  if(e.target.id==='growth' && !e.target.classList.contains('go')){e.target.classList.add('go');countUp();}
+  io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+io.observe(stepsEl); io.observe(document.getElementById('growth'));
+
+function countUp(){
+  const el=document.getElementById('growNum'); const end=7; const t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0-300)/2400); const e=k<0?0:1-Math.pow(1-k,3); el.textContent=Math.round(end*e); if(k<1) requestAnimationFrame(f);})(t0);
+}
+
+/* ---------- nav + page rail ---------- */
+const pages=[...document.querySelectorAll('.page')];
+const nav=document.getElementById('nav');
+let cur=0;
+const pio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){cur=pages.indexOf(e.target);
+    document.getElementById('railCur').textContent=String(cur+1).padStart(2,'0');
+    document.querySelectorAll('#navlinks a').forEach(a=>a.classList.toggle('on',a.dataset.p===e.target.id));}
+}),{rootMargin:'-45% 0px -45% 0px'});
+pages.forEach(p=>pio.observe(p));
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>30),{passive:true});
+const go=i=>pages[Math.max(0,Math.min(pages.length-1,i))].scrollIntoView({behavior:'smooth'});
+document.getElementById('railUp').onclick=()=>go(cur-1);
+document.getElementById('railDown').onclick=()=>go(cur+1);
+</script>
+</body>
+</html>
