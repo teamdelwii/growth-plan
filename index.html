@@ -120,7 +120,9 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .pathnote{margin-top:40px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-weight:600;color:#3a3530}
 .loop{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;font-size:13px;font-weight:700}
 @media (max-width:1100px){.steps{grid-template-columns:repeat(4,1fr)}.step:nth-child(even){margin-top:0}.path svg.track{display:none}}
-@media (max-width:700px){.p2head{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.tab{padding:10px 14px;font-size:12.5px}}
+@media (max-width:700px){.p2head{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
+  .tabwrap{margin-bottom:34px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:4px;padding:5px}
+  .tab{padding:12px 4px;font-size:13.5px;text-align:center}.tab .lg{display:none}}
 
 /* ---------- 3 extra services ---------- */
 .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
@@ -324,9 +326,9 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 <section class="page" id="p2">
   <div class="tabwrap reveal">
     <div class="tabs" role="tablist" aria-label="Marketing type">
-      <button class="tab on" role="tab" data-mode="digital" aria-selected="true">Digital Marketing</button>
-      <button class="tab" role="tab" data-mode="performance" aria-selected="false">Performance Marketing</button>
-      <button class="tab" role="tab" data-mode="influencer" aria-selected="false">Influencer Marketing</button>
+      <button class="tab on" role="tab" data-mode="digital" aria-selected="true">Digital<span class="lg"> Marketing</span></button>
+      <button class="tab" role="tab" data-mode="performance" aria-selected="false">Performance<span class="lg"> Marketing</span></button>
+      <button class="tab" role="tab" data-mode="influencer" aria-selected="false">Influencer<span class="lg"> Marketing</span></button>
     </div>
   </div>
   <div class="p2head">
